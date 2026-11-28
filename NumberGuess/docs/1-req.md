@@ -1,18 +1,17 @@
-Requirements
-It is a CLI-based game, so you need to use the command line to interact with the game. The game should work as follows:
-When the game starts, it should display a welcome message along with the rules of the game.
-The computer should randomly select a number between 1 and 100.
-User should select the difficulty level (easy, medium, hard) which will determine the number of chances they get to guess the number.
-The user should be able to enter their guess.
-If the user's guess is correct, the game should display a congratulatory message along with the number of attempts it took to guess the number.
-If the user's guess is incorrect, the game should display a message indicating whether the number is greater or less than the user's guess.
-The game should end when the user guesses the correct number or runs out of chances.
-Here is a sample output of the game:
-plaintext
+# Number Guessing Game
 
+## Requirements
+
+* **CLI Interaction:** Run and play via the command line.
+* **Game Setup:** Displays a welcome message and rules on start; the computer picks a random number between 1 and 100.
+* **Difficulty Levels:** Users select Easy, Medium, or Hard to determine the number of guesses allowed.
+* **Gameplay Loop:** Users submit guesses; the game responds if the target number is higher or lower, and ends upon a correct guess or zero remaining attempts.
+
+## Sample Output
+
+```text
 Welcome to the Number Guessing Game!
 I'm thinking of a number between 1 and 100.
-You have 5 chances to guess the correct number.
 Please select the difficulty level:
 1. Easy (10 chances)
 2. Medium (5 chances)
@@ -28,8 +27,10 @@ Enter your guess: 35
 Incorrect! The number is less than 35.
 Enter your guess: 30
 Congratulations! You guessed the correct number in 4 attempts.
-To make the game more interesting, you can add the following features:
-Allow the user to play multiple rounds of the game (i.e., keep playing until the user decides to quit). You can do this by asking the user if they want to play again after each round.
-Add a timer to see how long it takes the user to guess the number.
-Implement a hint system that provides clues to the user if they are stuck.
-Keep track of the user's high score (i.e., the fewest number of attempts it took to guess the number under a specific difficulty level).
+```
+
+## Bonus Features
+
+* **Replayability:** Prompt users to play multiple rounds until they choose to quit.
+* **Timer:** Track elapsed time per game.
+* **Hints & High Scores:** Add a clue/hint system and save the lowest attempt counts per difficulty level.
