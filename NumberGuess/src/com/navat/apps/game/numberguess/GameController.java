@@ -25,7 +25,7 @@ class GameController {
 
         try {
             //get the level from User
-            Level level = user.gameLevel();
+            Level level = user.readLevelChoice();
 
             //get the gameHandle
             Game gameHandle = Game.gameHandle(level);
@@ -38,12 +38,10 @@ class GameController {
             do {
                 int guess = user.guess();
                 result = gameHandle.play(guess);
-                for(String message: result.messages()) 
-                    user.display(message);
+                for(String message: result.messages())
+                user.display(message);
 
-            } while(!result.gameEnded());
-            
-
+            } while(result.outcome() == Outcome.HINT);
 
         } catch(MalformedNumberException ex) {
             user.display(ex.getMessage());

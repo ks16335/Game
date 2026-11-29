@@ -6,8 +6,8 @@ interface User {
         return Userv1.userHandle();
     }
 
-    Level gameLevel() throws MalformedNumberException;
-    int guess() throws MalformedNumberException;
+    Level readLevelChoice() throws MalformedNumberException; // User to enter 1 or 2 or 3
+    int guess() throws MalformedNumberException; // User to guess the number 
     void display(String message); 
 
 }
