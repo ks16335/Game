@@ -6,7 +6,7 @@ interface User {
         return Userv1.userHandle();
     }
 
-    Level level()
+    Level gameLevel() throws MalformedNumberException;
     int guess() throws MalformedNumberException;
     void display(String message); 
 

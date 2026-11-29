@@ -12,32 +12,43 @@ class GameController {
 
     public void play() {
 
-        //create user
+        //create
         User user = User.userHandle();
         
-        //get Game welcome message
+        //Game welcome message
         user.display(Game.welcome());
+
+        //Game Level obtain from User
         user.display(Game.levelPrompt());
 
-        //pass it to the User
+        
+
         try {
-        int guess = user.guess();
-        } catch(MalformedNumberException ex) {
+            //get the level from User
+            Level level = user.gameLevel();
+
+            //get the gameHandle
+            Game gameHandle = Game.gameHandle(level);
+
+            //user.display(gameHandle.toString());
+
+            user.display(Game.basicPrompt());
             
+            TurnResult result = null;
+            do {
+                int guess = user.guess();
+                result = gameHandle.play(guess);
+                for(String message: result.messages()) 
+                    user.display(message);
+
+            } while(!result.gameEnded());
+            
+
+
+        } catch(MalformedNumberException ex) {
+            user.display(ex.getMessage());
         }
 
-        //get the level from User
-
-        //send the level and get the game handler
-
-        //do {
-        //get Game's standard prompt message
-
-        //collect the User's guess and play
-
-        //check the Turnresult 
-        //} while (nextChance)
-           
         
     }
 

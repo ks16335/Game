@@ -8,4 +8,8 @@ enum Level {
     private Level(int maxChances) {
         this.maxChances = maxChances;
     }
+
+    public int maxChances() {
+        return maxChances;
+    }
 }
