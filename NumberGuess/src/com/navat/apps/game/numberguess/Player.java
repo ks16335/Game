@@ -1,9 +1,9 @@
 package com.navat.apps.game.numberguess;
 
-interface User {
+interface Player {
 
-    static User userHandle() {    
-        return UserV1.userHandle();
+    static Player userHandle() {    
+        return JavaConsolePlayer.userHandle();
     }
 
     Level readLevelChoice() throws MalformedNumberException; // User to enter 1 or 2 or 3

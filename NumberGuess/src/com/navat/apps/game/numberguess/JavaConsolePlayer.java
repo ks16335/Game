@@ -2,16 +2,16 @@ package com.navat.apps.game.numberguess;
 
 import java.util.Scanner;
 
-class UserV1 implements User {
+class JavaConsolePlayer implements Player {
 
     private final Scanner scanner = new Scanner(System.in);
     private static final int MAX_ATTEMPTS = 3;
 
-    static User userHandle() {    
-        return new UserV1();
+    static Player userHandle() {    
+        return new JavaConsolePlayer();
     }
 
-    private UserV1() {}
+    private JavaConsolePlayer() {}
 
     @Override
     public int guess() throws MalformedNumberException {
