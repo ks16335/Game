@@ -6,6 +6,10 @@ import java.util.ArrayList;
 
 class Gamev1 implements Game {
 
+
+    private static final int MIN_SECRET = 1;
+    private static final int MAX_SECRET = 100;
+    
     //state 
     private final int secretNumber;
     private int remainingChances;
@@ -27,10 +31,10 @@ class Gamev1 implements Game {
     public TurnResult play(int guess) {
         
         Outcome outcome = Outcome.HINT;
-        String message = null;
+
         List<String> messages = new ArrayList<>();
 
-        if(guess < 1 || guess > 100 ){
+        if(guess < MIN_SECRET || guess > MAX_SECRET ){
             messages.add("Enter a number between 1 and 100 ");
             return new TurnResult(Outcome.HINT, messages);          
         }
@@ -48,7 +52,7 @@ class Gamev1 implements Game {
         } else if( guess > secretNumber )
             messages.add("Incorrect. The number is less than your guess");
         else
-            messages.add("Incorrect. The number is less than your guess");
+            messages.add("Incorrect. The number is greater than your guess");
 
         --remainingChances;
 

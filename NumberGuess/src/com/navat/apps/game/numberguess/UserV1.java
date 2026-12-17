@@ -2,16 +2,16 @@ package com.navat.apps.game.numberguess;
 
 import java.util.Scanner;
 
-class Userv1 implements User {
+class UserV1 implements User {
 
     private final Scanner scanner = new Scanner(System.in);
     private static final int MAX_ATTEMPTS = 3;
 
     static User userHandle() {    
-        return new Userv1();
+        return new UserV1();
     }
 
-    private Userv1() {}
+    private UserV1() {}
 
     @Override
     public int guess() throws MalformedNumberException {
@@ -37,7 +37,6 @@ class Userv1 implements User {
         case 3:
             return Level.HARD;
         default:
-            display(message);
             throw new MalformedNumberException(message);
         }
 
@@ -50,14 +49,20 @@ class Userv1 implements User {
         int attempts = 0;
     
         do{
+            String rawInput = scanner.nextLine().trim();
             try {
                 ++attempts; 
-                return Integer.parseInt(scanner.nextLine().trim());
-            } catch(NumberFormatException ex) {}
+                return Integer.parseInt(rawInput);
+            } catch(NumberFormatException ex) {
+                if(attempts == MAX_ATTEMPTS)
+                    throw new MalformedNumberException(errorMessage, ex);
+
+                display(errorMessage);
+            }
         } while(attempts < MAX_ATTEMPTS);
 
-        display(errorMessage);
         throw new MalformedNumberException(errorMessage);
+        
    
     }
 }
