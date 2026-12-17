@@ -1,49 +1,59 @@
 package com.navat.apps.game.numberguess;
 
 import java.util.Scanner;
+import java.util.Optional;
 
 class JavaConsolePlayer implements Player {
 
     private final Scanner scanner = new Scanner(System.in);
     private static final int MAX_ATTEMPTS = 3;
 
-    static Player userHandle() {    
+    static Player playerHandle() {    
         return new JavaConsolePlayer();
     }
 
     private JavaConsolePlayer() {}
 
     @Override
-    public int guess() throws MalformedNumberException {
+    public int guess() throws MalformedInputException {
         return readInt("Enter a valid number Ex: 55, 45, 23" );
     }
 
     @Override
     public void display(String message) {
-        System.out.println(message);            
+        System.out.println(message);
     }
 
     @Override
-    public Level readLevelChoice() throws MalformedNumberException{
+    public Level readLevelChoice() throws PlayerException{
         
         String message = "Enter a valid choice 1 or 2 or 3";
-        int lvl = readInt(message);
+        
 
-        switch(lvl) {
-        case 1:
-            return Level.EASY;
-        case 2:
-            return Level.MEDIUM;
-        case 3:
-            return Level.HARD;
-        default:
-            throw new MalformedNumberException(message);
+        int attempts = 0;
+        while (attempts < MAX_ATTEMPTS) {         
+             ++attempts;
+            int lvl = readInt(message);
+
+            Optional<Level> selected = switch(lvl) {
+            case 1 -> Optional.of(Level.EASY);
+            case 2 -> Optional.of(Level.MEDIUM);
+            case 3 -> Optional.of(Level.HARD);
+            default -> Optional.empty();
+            };
+
+            if(selected.isPresent())
+                return selected.get();
+            
+            display(message);
+
         }
+        throw new InvalidLevelException(message);
 
     }
 
 
-    private int readInt(String errorMessage) throws MalformedNumberException{
+    private int readInt(String errorMessage) throws MalformedInputException{
 
         
         int attempts = 0;
@@ -55,13 +65,13 @@ class JavaConsolePlayer implements Player {
                 return Integer.parseInt(rawInput);
             } catch(NumberFormatException ex) {
                 if(attempts == MAX_ATTEMPTS)
-                    throw new MalformedNumberException(errorMessage, ex);
+                    throw new MalformedInputException(errorMessage, ex);
 
                 display(errorMessage);
             }
         } while(attempts < MAX_ATTEMPTS);
 
-        throw new MalformedNumberException(errorMessage);
+        throw new MalformedInputException(errorMessage);
         
    
     }

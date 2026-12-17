@@ -1,6 +1,7 @@
 package com.navat.apps.game.numberguess;
 
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.ArrayList;
 
 
@@ -24,7 +25,7 @@ class Gamev1 implements Game {
     }
 
     private int generateRandomNumber() {
-        return 43;
+        return ThreadLocalRandom.current().nextInt(MIN_SECRET, MAX_SECRET + 1);
     }
     
     @Override

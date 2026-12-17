@@ -13,7 +13,7 @@ class GameController {
     public void play() {
 
         //create
-        Player player = Player.userHandle();
+        Player player = Player.playerHandle();
         
         //Game welcome message
         player.display(Game.welcome());
@@ -43,7 +43,7 @@ class GameController {
 
             } while(result.outcome() == Outcome.HINT);
 
-        } catch(MalformedNumberException ex) {
+        } catch(PlayerException ex) {
             player.display(ex.getMessage());
         }
 
