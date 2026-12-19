@@ -25,3 +25,13 @@
 * **Do not over-engineer small tools:** Skip heavy enterprise patterns (distributed event buses, multi-region failovers, elaborate layered abstractions) unless a concrete requirement demands them.
 * **Do not silently alter existing contracts:** In enhancements or modules, avoid breaking existing APIs, schemas, or side effects without explicit agreement.
 * **Do not leave state transitions implicit:** Specify what changes, what stays unchanged, and when a flow terminates or rejects invalid input.
+
+
+## 4. HLD for Tools
+
+* Purpose, In Scope, Out of Scope, Constraints
+* Flow ( business process in simpler terms )
+* Architecture - Usually Layered Design - UI | App , if needed Storage
+* Core Domain and its Entity, Capabilities
+* NFR ( if needed )
+* Key Decisions ( if needed )
